@@ -1,0 +1,19 @@
+{{- with and
+	($mod := resources.Get "js/vendor/modernizr.js")
+	($cook := resources.Get "js/vendor/cookie-consent.js")
+	($main := resources.Get "js/main.js") }}
+	{{- $opts := dict 
+		"minify"		(not hugo.IsDevelopment)
+		"sourcemap"		(cond hugo.IsDevelopment "external" "")
+		"target"		"es2015"
+		"targetpath"	"js/main.js"
+	}}
+	{{- $js := slice $mod $cook $main | resources.Concat "js/bundle.js" | js.Build $opts }}
+    {{- if hugo.IsDevelopment }}
+<script src="{{ $js.RelPermalink }}"></script>
+    {{- else }}
+      {{- with . | fingerprint }}
+<script src="{{ $js.RelPermalink }}" integrity="{{ $js.Data.Integrity }}" crossorigin="anonymous"></script>
+      {{- end }}
+    {{- end }}
+{{- end }}

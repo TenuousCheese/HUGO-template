@@ -1,0 +1,19 @@
+# HUGO Files and folders
+public/
+node_modules/
+resources/
+/.hugo_build.lock
+
+## OS Files
+# Windows
+Thumbs.db
+ehthumbs.db
+Desktop.ini
+$RECYCLE.BIN/
+
+# OSX
+.DS_Store
+
+# Additional
+boilerplate/
+package-lock.json

@@ -1,0 +1,14 @@
+<!-- https://stackoverflow.com/questions/61095141/picture-srcset-with-webp-how-to-implement-sizes -->
+{{ with .Context.Page.Resources.GetMatch (printf "**%s" .Filename)}}
+{{ $img := .Fit "1200x800 jpg MitchellNetravali" }}
+<figure>
+    <picture>
+        <source media="(max-width: 42rem)" srcset="{{ ($img.Resize "800x webp photo").RelPermalink }}" type="image/webp">
+        <source srcset="{{ ($img.Resize "1200x webp").RelPermalink }}" type="image/webp">
+        <source media="(max-width: 42rem)" srcset="{{ ($img.Resize "800x jpg").RelPermalink }}">
+        <source srcset="{{ $img.RelPermalink }}">
+		<img src="{{ $img.RelPermalink }}" alt="{{ $.Alt }}">
+    </picture>    
+    {{ with $.Caption }}<figcaption>{{ $.Context.Page.RenderString . }}</figcaption>{{ end }}
+</figure>
+{{ end }}

@@ -1,0 +1,7 @@
+baseURL:			'https://nathanstoneauthor.com/'
+languageCode:		'en-gb'
+title:				'Nathan Stone Author'
+theme:				'main'
+
+pygmentsUseClasses:	true
+pygmentsCodefences:	true

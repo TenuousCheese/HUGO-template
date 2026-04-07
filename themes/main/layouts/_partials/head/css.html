@@ -1,0 +1,8 @@
+{{ $mainoptions := (dict "targetPath" "css/main.css" "vars" site.Params.style "transpiler" "dartsass") }}
+{{ $css := resources.Get "css/main.scss" | toCSS $mainoptions }}
+{{ if not hugo.IsProduction }}
+<link rel="stylesheet" href="{{ $css.RelPermalink }}" />
+{{ else }}
+	{{ $optcss := $css | postCSS | resources.PostProcess }}
+<link rel="stylesheet" href="{{ $optcss.RelPermalink }}" />
+{{ end }}
