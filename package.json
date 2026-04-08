@@ -8,7 +8,8 @@
     "build": "hugo --gc",
     "postbuild": "npx pagefind --site ./public",
     "server": "hugo server --buildDrafts --bind \"$(ipconfig getifaddr en0)\" --baseURL http://\"$(ipconfig getifaddr en0)\"",
-	"update-deps": "npx npm-check-updates -i"
+	"update-deps": "npx npm-check-updates -i",
+	"clean": "rm -rf public resources"
   },
   "author": "Nathan Stone",
   "license": "ISC",
@@ -20,7 +21,7 @@
     "hugo-extended": "^0.160.0",
     "modernizr": "^3.12.0",
     "pagefind": "^1.5.0",
-    "postcss": "^8.5.8",
+    "postcss": "^8.5.9",
     "postcss-cli": "^11.0.1"
   }
 }

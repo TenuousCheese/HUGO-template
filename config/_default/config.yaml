@@ -3,5 +3,21 @@ languageCode:		'en-gb'
 title:				'Nathan Stone Author'
 theme:				'main'
 
+taxonomies:
+  category:			'categories'
+  tag:				'tags'
+
+permalinks:
+  page:
+    posts:			'/blog/:year/:month/:slug/'
+  section:
+    posts:			'/blog/'
+  taxonomy:
+    categories:		'/blog/:slug/'
+    tags:			'/blog/:slug/'
+  term:
+    categories:		'/blog/:section/:slug/'
+    tags:			'/blog/:section/:slug/'
+
 pygmentsUseClasses:	true
 pygmentsCodefences:	true
