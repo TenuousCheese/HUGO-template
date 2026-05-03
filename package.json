@@ -8,20 +8,20 @@
     "build": "hugo --gc",
     "postbuild": "npx pagefind --site ./public",
     "server": "hugo server --buildDrafts --bind \"$(ipconfig getifaddr en0)\" --baseURL http://\"$(ipconfig getifaddr en0)\"",
-	"update-deps": "npx npm-check-updates -i",
-	"clean": "rm -rf public resources"
+    "update-deps": "npx npm-check-updates -i",
+    "clean": "rm -rf public resources"
   },
   "author": "Nathan Stone",
   "license": "ISC",
   "devDependencies": {
     "@fullhuman/postcss-purgecss": "^8.0.0",
-    "autoprefixer": "^10.4.27",
+    "autoprefixer": "^10.5.0",
     "cookie-consent-js": "^2.1.12",
-    "cssnano": "^7.1.4",
-    "hugo-extended": "^0.160.0",
+    "cssnano": "^7.1.8",
+    "hugo-extended": "^0.161.1",
     "modernizr": "^3.12.0",
-    "pagefind": "^1.5.0",
-    "postcss": "^8.5.9",
+    "pagefind": "^1.5.2",
+    "postcss": "^8.5.13",
     "postcss-cli": "^11.0.1"
   }
 }
